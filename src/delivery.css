@@ -1,0 +1,237 @@
+.deliveryBox {
+  text-align: left;
+  color: var(--g);
+  min-width: 0;
+}
+.checkout .deliveryBox {
+  margin-top: 32px;
+}
+.deliveryBox input {
+  width: 100%;
+  font-size: 16px;
+}
+.cityTitle,
+.locate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cityTitle {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.locate {
+  font-size: 13px;
+  font-weight: 550;
+}
+.locate {
+  min-height: 44px;
+}
+.locate svg,
+.cityTitle svg {
+  width: 18px;
+}
+.mapCanvas {
+  height: clamp(270px, 36vh, 360px);
+  width: 100%;
+  border-radius: 8px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #dbeae5;
+}
+.mapCanvas.leaflet-container {
+  background: #dbeae5;
+  font-family: DM, sans-serif;
+}
+.mapCanvas .pin {
+  display: grid;
+  place-items: center;
+}
+.pin span {
+  width: 13px;
+  height: 13px;
+  background: #bd954f;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px #092e2359;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.pin:hover span,
+.pin:focus span {
+  transform: scale(1.35);
+}
+.pin.selected span {
+  width: 18px;
+  height: 18px;
+  background: var(--g);
+  box-shadow: 0 0 0 7px #164c3b24;
+}
+.mapCanvas .pinLabel {
+  background: none;
+  border: none;
+  color: #103f32;
+  font:
+    600 11.5px DM,
+    sans-serif;
+  text-shadow: 0 0 5px white;
+  box-shadow: none;
+  padding: 2px;
+}
+.mapCanvas .pinLabel:before {
+  display: none;
+}
+.mapCanvas .activeCity {
+  background: var(--g);
+  color: white;
+  text-shadow: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+.mapCanvas .leaflet-control-attribution {
+  font: 10px/1.5 DM;
+  background: #fffefaeb;
+}
+.mapCanvas .leaflet-control-attribution a {
+  color: var(--g);
+}
+.mapCanvas .leaflet-bar {
+  border: 0;
+  box-shadow: 0 2px 12px #1232;
+}
+.mapCanvas .leaflet-bar a {
+  background: #fffefa;
+  color: var(--g);
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+}
+.locate:hover {
+  text-decoration: underline;
+}
+.deliveryBox small {
+  line-height: 1.5;
+}
+.locationPrivacy {
+  font-size: 11px;
+  margin-top: 14px;
+}
+.deliveryTerms {
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+dialog.delivery {
+  max-width: min(92vw, 610px);
+}
+dialog.delivery > div {
+  padding-top: 34px;
+}
+dialog.delivery .close {
+  position: sticky;
+  float: right;
+  margin: -22px -8px -22px 0;
+}
+dialog.delivery .mapCanvas {
+  height: clamp(245px, 34vh, 320px);
+}
+@media (max-width: 740px) {
+  .checkout .deliveryBox {
+    margin-bottom: 18px;
+  }
+  .mapCanvas .pinLabel {
+    font-size: 10px;
+  }
+}
+dialog.delivery h2 {
+  margin-inline: auto;
+  width: fit-content;
+}
+@media (max-width: 600px) {
+  dialog.delivery > div {
+    padding: 20px 16px;
+  }
+  dialog.delivery .close {
+    position: absolute;
+    float: none;
+    margin: 0;
+  }
+  dialog.delivery > div:before {
+    margin-bottom: 16px;
+  }
+  dialog.delivery h2 {
+    margin-bottom: 14px;
+  }
+  dialog.delivery .mapCanvas {
+    height: clamp(235px, 30vh, 286px);
+  }
+}
+.mapCanvas.readyToPin {
+  cursor: crosshair;
+  height: clamp(310px, 46vh, 460px);
+}
+dialog.delivery .mapCanvas.readyToPin {
+  height: clamp(265px, 38vh, 390px);
+}
+.mapCanvas .doorPin span {
+  position: absolute;
+  left: 1px;
+  top: 2px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid white;
+  background: var(--g);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: -3px 4px 9px #142a2240;
+}
+.doorPin span:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  background: #ead09c;
+  border-radius: 50%;
+}
+
+.pinHint,
+.pinActions {
+  display: block;
+  margin: 12px 0;
+  color: var(--g);
+  font-size: 13px;
+}
+.pinActions .row {
+  gap: 10px;
+}
+.pinActions .row > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.pinActions svg {
+  width: 18px;
+}
+.pinActions .btn {
+  min-height: 46px;
+  flex: 1;
+  padding: 10px;
+  gap: 8px;
+}
+.deletePin {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  flex: none;
+}
+.deletePin:hover {
+  background: var(--iv);
+}
+.pinActions small {
+  margin-top: 6px;
+}
+
+.mapCanvas.leaflet-container {
+  touch-action: none;
+  overscroll-behavior: contain;
+}

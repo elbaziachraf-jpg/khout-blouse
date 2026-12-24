@@ -1,0 +1,63 @@
+:root {
+  --g: #53304e;
+  --iv: #fcf7f8;
+  --gold: #8a4f65;
+  --line: #e0d1da;
+  --medical-blue: #38566c;
+}
+body, main, .wrap.collections, .wrap.product, .wrap.shop {
+  background-color: var(--iv);
+}
+.bondHero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(460px, 49vw, 700px);
+  background: #f2dfe2;
+}
+.bondHero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.bondHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #f7e8eb 0%, #f7e8ebdb 26%, transparent 56%);
+}
+.bondCopy {
+  padding: 48px clamp(28px, 8vw, 128px);
+  color: var(--g);
+}
+.bondCopy small {
+  color: var(--medical-blue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+body .bondCopy h1 {
+  margin: 20px 0 28px;
+  font: 600 clamp(44px, 5.8vw, 96px)/.97 Corm, Georgia, serif;
+  text-transform: none;
+  letter-spacing: -.025em;
+}
+.bondCopy em { display: block; font-weight: 500; }
+body .bondCopy .btn { background: var(--medical-blue); color: #fff; }
+@media (max-width: 700px) {
+  .bondHero { min-height: 0; }
+  .bondHero > img {
+    position: static;
+    aspect-ratio: 4 / 3;
+    object-position: right center;
+    z-index: auto;
+  }
+  .bondHero::after { content: none; }
+  .bondCopy { padding: 30px 20px 38px; text-align: center; }
+}
